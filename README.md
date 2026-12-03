@@ -12,10 +12,10 @@ Aplikasi web pencatat jurnal harian Praktik Kerja Lapangan (PKL) dan penyusun la
 
 ## Link Penggunaan
 
-- **Akses Aplikasi (GitHub Pages):** `https://<username-github>.github.io/pklog/`
+- **Akses Aplikasi (GitHub Pages):** `https://dhiniintan.github.io/PKLog/`
 - **Mode Penggunaan:** Dapat diakses langsung melalui peramban (_browser_) ponsel maupun komputer tanpa perlu instalasi tambahan, serta mendukung pencetakan dokumen ke format **PDF** secara luring (_offline_).
 
-> **Catatan:** Ganti `<username-github>` dengan nama pengguna akun GitHub tempat repositori ini di-deploy.
+> by : dhiniintan XI SJIA - 13
 
 ---
 
