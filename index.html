@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>PKLog — Jurnal & Laporan PKL Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- ======================================================================
+       1. POP-UP SELAMAT DATANG (SEKEJAP ~1.1 DETIK, LALU OTOMATIS KE LOGIN)
+       ====================================================================== -->
+    <div
+      class="overlay"
+      id="welcomeOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcomeTitle"
+    >
+      <div class="modal-card" style="text-align: center">
+        <div class="splash-pill"><span class="splash-dot"></span> PKLog</div>
+        <h1 id="welcomeTitle">Selamat Datang</h1>
+        <p style="margin-bottom: 0">Ayo mulai catat jurnal PKL harianmu.</p>
+        <div class="splash-bar"><i></i></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       2. FORM LOGIN / IDENTITAS AWAL (NAMA & EMAIL)
+       ====================================================================== -->
+    <div
+      class="overlay"
+      id="loginOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
+      <div class="modal-card">
+        <div class="splash-pill">Masuk PKLog</div>
+        <h2 id="loginTitle">Identitas Siswa</h2>
+        <p>Isi nama dan email untuk mulai mencatat.</p>
+        <form id="loginForm" class="form-grid" autocomplete="on">
+          <label class="field"
+            >Nama Lengkap
+            <input type="text" id="loginNama" required />
+          </label>
+          <label class="field"
+            >Email
+            <input type="email" id="loginEmail" required />
+          </label>
+          <button type="submit" class="btn full">Mulai Sekarang</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       3. DIALOG KONFIRMASI KUSTOM
+       ====================================================================== -->
+    <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width: 350px">
+        <h2 id="confirmTitle" style="font-size: 1.2rem">Konfirmasi</h2>
+        <p id="confirmText" style="margin-bottom: 18px">
+          Lanjutkan tindakan ini?
+        </p>
+        <div class="btn-group" style="justify-content: flex-end">
+          <button type="button" class="btn sec sm" id="confirmNo">Batal</button>
+          <button type="button" class="btn sm" id="confirmYes">
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       4. APLIKASI UTAMA (GLASSMORPHISM NAV + 4 TAB)
+       ====================================================================== -->
+    <div class="app-shell">
+      <nav class="nav-glass" id="navGlass" aria-label="Menu Utama">
+        <div class="nav-indicator" id="navIndicator"></div>
+
+        <div class="nav-brand">
+          <strong>PKLog</strong>
+          <em>PKL</em>
+        </div>
+
+        <button type="button" class="nav-btn active" data-tab="jurnal">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>Jurnal</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="profil">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profil</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="laporan">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Laporan</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="setting">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
+          <span>Setting</span>
+        </button>
+
+        <div class="nav-user-card">
+          <b id="sideUserName">Siswa PKL</b>
+          <small id="sideUserEmail">—</small>
+        </div>
+      </nav>
+
+      <main class="content-area">
+        <!-- ==================================================================
+           TAB 1: INTI (CATAT JURNAL HARIAN)
+           ================================================================== -->
+        <section class="tab-panel active" id="tab-jurnal">
+          <div class="page-header">
+            <h1 id="greetTitle">Halo, Siswa!</h1>
+            <p>Catat kegiatan PKL harianmu.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box" id="boxDays">
+              <b id="statDays">0</b>
+              <span>Hari Tercatat</span>
+            </div>
+            <div class="stat-box" id="boxHours">
+              <b id="statHours">0</b>
+              <span>Total Jam</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="journalForm" class="form-grid" autocomplete="off">
+              <label class="field"
+                >Tanggal
+                <input type="date" id="tgl" required />
+              </label>
+              <div class="row-2">
+                <label class="field"
+                  >Jam Masuk
+                  <input type="time" id="masuk" value="08:00" required />
+                </label>
+                <label class="field"
+                  >Jam Pulang
+                  <input type="time" id="pulang" value="16:00" required />
+                </label>
+              </div>
+              <label class="field"
+                >Kegiatan Hari Ini
+                <textarea id="kegiatan" required></textarea>
+              </label>
+              <label class="field"
+                >Kendala <span class="hint">(opsional)</span>
+                <textarea id="kendala" style="min-height: 62px"></textarea>
+              </label>
+              <div class="btn-group">
+                <button type="submit" class="btn" id="saveJournalBtn">
+                  Simpan Jurnal
+                </button>
+                <button type="button" class="btn sec" id="tidyBtn">
+                  Rapikan Kalimat
+                </button>
+                <button type="button" class="btn sec" id="undoTidyBtn" hidden>
+                  Urungkan
+                </button>
+                <button type="button" class="btn del" id="cancelEditBtn" hidden>
+                  Batal Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-title">
+            <span>Jurnal Tersimpan</span>
+          </div>
+          <div class="log-list" id="journalList"></div>
+        </section>
+
+        <!-- ==================================================================
+           TAB 2: PROFIL DIRI
+           ================================================================== -->
+        <section class="tab-panel" id="tab-profil">
+          <div class="page-header">
+            <h1>Profil Diri</h1>
+            <p>Identitas siswa, sekolah & tempat PKL sesuai pedoman laporan.</p>
+          </div>
+
+          <div class="card">
+            <div class="form-grid">
+              <label class="field"
+                >Nama Lengkap
+                <input type="text" id="p_nama" />
+              </label>
+              <label class="field"
+                >Email
+                <input type="email" id="p_email" />
+              </label>
+              <div class="row-2">
+                <label class="field"
+                  >NIS
+                  <input type="text" id="p_nis" />
+                </label>
+                <label class="field"
+                  >Kelas
+                  <input type="text" id="p_kelas" />
+                </label>
+              </div>
+              <label class="field"
+                >Kompetensi Keahlian / Jurusan
+                <input type="text" id="p_jurusan" />
+              </label>
+              <div class="row-2">
+                <label class="field"
+                  >Tempat, Tanggal Lahir <span class="hint">(opsional)</span>
+                  <input type="text" id="p_ttl" />
+                </label>
+                <label class="field"
+                  >Jenis Kelamin <span class="hint">(opsional)</span>
+                  <input type="text" id="p_jk" />
+                </label>
+              </div>
+              <div class="row-2">
+                <label class="field"
+                  >Agama <span class="hint">(opsional)</span>
+                  <input type="text" id="p_agama" />
+                </label>
+                <label class="field"
+                  >No. HP / Telepon <span class="hint">(opsional)</span>
+                  <input type="text" id="p_telp" />
+                </label>
+              </div>
+              <label class="field"
+                >Alamat Domisili <span class="hint">(opsional)</span>
+                <input type="text" id="p_alamat" />
+              </label>
+              <label class="field"
+                >Nama Sekolah
+                <input type="text" id="p_sekolah" />
+              </label>
+              <div class="row-2">
+                <label class="field"
+                  >Kepala Sekolah <span class="hint">(opsional)</span>
+                  <input type="text" id="p_kepsek" />
+                </label>
+                <label class="field"
+                  >Kepala Program Keahlian <span class="hint">(opsional)</span>
+                  <input type="text" id="p_kaprog" />
+                </label>
+              </div>
+              <label class="field"
+                >Tempat PKL (DU/DI)
+                <input type="text" id="p_tempat" />
+              </label>
+              <label class="field"
+                >Alamat Tempat PKL <span class="hint">(opsional)</span>
+                <input type="text" id="p_alamat_pkl" />
+              </label>
+              <div class="row-2">
+                <label class="field"
+                  >Guru Pembimbing
+                  <input type="text" id="p_guru" />
+                </label>
+                <label class="field"
+                  >Pembimbing Industri
+                  <input type="text" id="p_industri" />
+                </label>
+              </div>
+              <label class="field"
+                >Logo Sekolah <span class="hint">(untuk cover sampul)</span>
+                <input type="file" id="logoInput" accept="image/*" />
+              </label>
+              <div class="btn-group">
+                <img id="logoPrev" alt="Logo sekolah" hidden />
+                <button type="button" class="btn del sm" id="logoDelBtn" hidden>
+                  Hapus Logo
+                </button>
+              </div>
+              <div class="row-2">
+                <label class="field"
+                  >Logo Jurusan
+                  <span class="hint">(opsional, untuk cover depan)</span>
+                  <input type="file" id="logoJurInput" accept="image/*" />
+                </label>
+                <label class="field"
+                  >Pas Foto 3x4
+                  <span class="hint">(opsional, seragam praktik)</span>
+                  <input type="file" id="fotoSiswaInput" accept="image/*" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+           TAB 3: BUAT LAPORAN (PEDOMAN SMK NEGERI 1 GEDANGAN)
+           ================================================================== -->
+        <section class="tab-panel" id="tab-laporan">
+          <div class="page-header">
+            <h1>Buat Laporan</h1>
+            <p>Format A4 sesuai Pedoman Laporan PKL SMK Negeri 1 Gedangan.</p>
+          </div>
+
+          <div class="card">
+            <div class="stats-grid" style="margin-bottom: 16px">
+              <div class="stat-box" style="background: var(--bg)">
+                <b id="repStatDays">0</b>
+                <span>Jurnal Siap Cetak</span>
+              </div>
+              <div class="stat-box" style="background: var(--bg)">
+                <b id="repStatProfil">Belum Lengkap</b>
+                <span>Syarat Profil</span>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom: 16px">
+              <label class="field"
+                >Judul Kegiatan / Tema Laporan PKL
+                <input type="text" id="p_judul" />
+              </label>
+            </div>
+
+            <div class="req-box" id="repReqBox">
+              <div class="req-box-title">
+                <span id="repReqTitle">Syarat Kelengkapan Profil</span>
+                <button
+                  type="button"
+                  class="btn sec sm"
+                  id="goProfilBtn"
+                  style="padding: 4px 10px; font-size: 0.76rem"
+                >
+                  Lengkapi Profil
+                </button>
+              </div>
+              <div class="req-tags" id="repReqTags"></div>
+            </div>
+
+            <p
+              style="
+                margin: 0 0 18px;
+                color: var(--ink-muted);
+                font-size: 0.92rem;
+              "
+            >
+              Dokumen otomatis tersusun dari Sampul, Pengesahan, Identitas, Kata
+              Pengantar, Daftar Isi, Bab I–V (termasuk tabel jurnal harian),
+              Daftar Pustaka, hingga Lampiran. Ketuk teks mana saja untuk
+              mengedit langsung sebelum mencetak PDF.
+            </p>
+            <button type="button" class="btn full" id="openReportBtn">
+              Buat & Edit Laporan
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+           TAB 4: SETTING
+           ================================================================== -->
+        <section class="tab-panel" id="tab-setting">
+          <div class="page-header">
+            <h1>Setting</h1>
+            <p>Tema tampilan, jam default, dan cadangan data.</p>
+          </div>
+
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <b>Mode Tampilan</b>
+                <small id="themeStatusText">Otomatis mengikuti perangkat</small>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn sec sm" id="themeLightBtn">
+                  Terang
+                </button>
+                <button type="button" class="btn sec sm" id="themeDarkBtn">
+                  Gelap
+                </button>
+                <button type="button" class="btn sec sm" id="themeAutoBtn">
+                  Auto
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-row" style="flex-wrap: wrap">
+              <div class="setting-info">
+                <b>Jam Kerja Default</b>
+                <small>Otomatis terisi pada formulir jurnal</small>
+              </div>
+              <div class="btn-group">
+                <input
+                  type="time"
+                  id="defMasuk"
+                  value="08:00"
+                  style="width: 114px"
+                />
+                <span>–</span>
+                <input
+                  type="time"
+                  id="defPulang"
+                  value="16:00"
+                  style="width: 114px"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <b>Cadangkan Data</b>
+                <small>Unduh file cadangan (.json)</small>
+              </div>
+              <button type="button" class="btn sec sm" id="exportBtn">
+                Cadangkan
+              </button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <b>Pulihkan Data</b>
+                <small>Muat ulang dari file cadangan</small>
+              </div>
+              <div>
+                <button type="button" class="btn sec sm" id="importBtn">
+                  Pulihkan
+                </button>
+                <input
+                  type="file"
+                  id="importInput"
+                  accept="application/json"
+                  hidden
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <b>Keluar Akun</b>
+                <small>Kembali ke layar masuk awal</small>
+              </div>
+              <button type="button" class="btn sec sm" id="logoutBtn">
+                Keluar
+              </button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <b>Hapus Semua Data</b>
+                <small>Bersihkan seluruh data di perangkat ini</small>
+              </div>
+              <button type="button" class="btn del sm" id="wipeBtn">
+                Reset
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ======================================================================
+       5. LAYAR PENUH LAPORAN A4 (INLINE EDITABLE & SIAP CETAK PDF)
+       ====================================================================== -->
+    <div id="reportScreen">
+      <div class="rbar">
+        <div class="btn-group">
+          <button type="button" class="btn sec sm" id="repBackBtn">
+            ← Kembali
+          </button>
+          <span class="rbar-hint"
+            >Ketuk teks pada lembar laporan untuk mengedit langsung</span
+          >
+        </div>
+        <button type="button" class="btn sm" id="repPrintBtn">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+      <div id="rsheet"></div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
