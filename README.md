@@ -1,6 +1,5 @@
 # PKLog : Catat Jurnal PKL-mu
 
-![Status](https://img.shields.io/badge/Status-Siap_Produksi-E85D4A?style=flat-square)
 ![HTML5](https://img.shields.io/badge/HTML5-Semantik-162B4D?style=flat-square)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive_%26_Print_A4-162B4D?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla_JS-162B4D?style=flat-square)
@@ -15,7 +14,7 @@ Aplikasi web pencatat jurnal harian Praktik Kerja Lapangan (PKL) dan penyusun la
 - **Akses Aplikasi (GitHub Pages):** `https://dhiniintan.github.io/PKLog/`
 - **Mode Penggunaan:** Dapat diakses langsung melalui peramban (_browser_) ponsel maupun komputer tanpa perlu instalasi tambahan, serta mendukung pencetakan dokumen ke format **PDF** secara luring (_offline_).
 
-> by : dhiniintan XI SJIA - 13
+> by : dhiniintan / Intan Gandhini XI SJIA - 13
 
 ---
 
@@ -98,7 +97,7 @@ pklog/
 
 1. Unduh atau _clone_ repositori ini ke perangkat Anda:
    ```bash
-   git clone [https://github.com/](https://github.com/)<username-github>/pklog.git
+   git clone [https://github.com/](https://github.com/)dhiniintan-github>/PKLog.git
    ```
 2. Buka folder proyek dan jalankan berkas `index.html` langsung menggunakan peramban (_Chrome, Edge, Safari, atau Firefox_).
 
